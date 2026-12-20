@@ -1,0 +1,92 @@
+
+.space404 {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  margin-top: 1rem;
+  overflow: hidden;
+  font-family: 'Tomorrow', sans-serif;
+  background-image: linear-gradient(
+    to top,
+    #2e1753,
+    #1f1746,
+    #131537,
+    #0d1028,
+    #050819
+  );
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.space404 .text {
+  position: absolute;
+  top: 10%;
+  left: 0;
+  right: 0;
+  padding: 0 20px;
+  text-align: center;
+  z-index: 2;
+}
+
+.space404 h1 {
+  font-size: 50px;
+}
+
+.space404 .astronaut img {
+  width: 100px;
+  position: absolute;
+  top: 55%;
+  animation: astronautFly 10s infinite linear;
+}
+
+.space404 .star {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  pointer-events: none;
+  z-index: 1;
+  animation: starTwinkle 3s infinite linear;
+}
+
+@keyframes astronautFly {
+  0% {
+    left: -100px;
+  }
+
+  25% {
+    top: 50%;
+    transform: rotate(30deg);
+  }
+
+  50% {
+    transform: rotate(45deg);
+    top: 55%;
+  }
+
+  75% {
+    top: 60%;
+    transform: rotate(30deg);
+  }
+
+  100% {
+    left: 110%;
+    transform: rotate(45deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.4;
+  }
+
+  25%, 75% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}

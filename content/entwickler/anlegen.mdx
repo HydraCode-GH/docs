@@ -1,0 +1,27 @@
+---
+title: Wie lege ich einen Entwickler an?
+---
+
+import { Steps } from 'nextra/components'
+
+# Einen Entwickler Account anlegen
+
+## Welche Rechte hat / braucht ein Entwickler?
+Ein Entwickler hat die Möglichkeit, auf die Dateien des Testservers zuzugreifen. Zudem kann er auch auf die Datenbank zugreifen.
+
+<Steps>
+### Schritt 1: Einen Zugang im WGDashboard anlegen
+
+- [Im WGDashboard anmelden (localhost)](http://localhost:10086)
+- Auf die Schaltfläche **Entwickler** klicken
+- Oben rechts '+ Peer' klicken
+- Der Name des Entwiocklers ist der gleiche wie im txAdmin.
+- In den Erweiterten Einstellungen muss unter Erlaubte IPs folgendes eingetragen werden:
+    - `10.77.0.1/32`
+- Der Vorab geteilte Schlüssel muss aktiviert werden.
+
+### Schritt 2: Den WEBDAV Account anlegen
+
+### Schritt 3: Einen SSH Zugang anlegen
+
+</Steps>

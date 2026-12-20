@@ -1,0 +1,5 @@
+public/_pagefind/
+_pagefind/
+node_modules/
+bun.lock
+.next/

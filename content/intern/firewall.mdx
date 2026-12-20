@@ -1,0 +1,96 @@
+---
+title: Firewall Regeln
+---
+
+import { Callout } from 'nextra/components'
+
+----
+
+# Firewall Regeln (ufw)
+
+## heaven Server
+
+```bash
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw limit 44/tcp comment 'SSH'
+sudo ufw allow 443/tcp comment 'HTTPS'
+sudo ufw allow 30120 comment 'FiveM'
+sudo ufw allow in on admin to any port 9090 proto tcp comment 'cockpit'
+sudo ufw allow in on admin to any port 10086 proto tcp comment 'WGDashboard Admin'
+sudo ufw allow 10077/udp comment 'WireGuard'
+sudo ufw allow 10078/udp comment 'WireGuard Admin'
+sudo ufw logging low
+sudo ufw --force enable
+sudo systemctl enable ufw
+sudo ufw status numbered
+```
+
+<Callout type="warning">
+  Alle IPv6 Regeln außer Port 443 müssen wieder mit `sudo ufw delete <Nummer>` gelöscht werden.
+</Callout>
+
+**Das Ergebnis von** `sudo ufw status numbered` **sollte wie folgt aussehen:**
+
+```bash
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 44/tcp                     LIMIT IN    Anywhere                   # SSH
+[ 2] 443/tcp                    ALLOW IN    Anywhere                   # HTTPS
+[ 3] 30120                      ALLOW IN    Anywhere                   # FiveM
+[ 4] 9090/tcp on admin          ALLOW IN    Anywhere                   # cockpit
+[ 5] 10086/tcp on admin         ALLOW IN    Anywhere                   # WGDashboard Admin
+[ 6] 10077/udp                  ALLOW IN    Anywhere                   # WireGuard
+[ 7] 10078/udp                  ALLOW IN    Anywhere                   # WireGuard Admin
+[ 8] 443/tcp (v6)               ALLOW IN    Anywhere (v6)              # HTTPS
+```
+
+## sunset Server
+
+<Callout type="warning">
+  Auf dem Server werden keine IPv6 Regeln konfiguriert.
+
+  Dafür muss in `/etc/default/ufw` `IPV6=no` gesetzt sein.
+</Callout>
+
+```bash
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw limit 22/tcp comment 'SSH'
+sudo ufw allow 443/tcp comment 'HTTPS'
+sudo ufw allow 80/tcp comment 'HTTP'
+sudo ufw allow 30120 comment 'RedM'
+sudo ufw allow in on admin to any port 9090 proto tcp comment 'cockpit'
+sudo ufw allow in on entwickler to any port 3306 proto tcp comment 'MariaDB Entwickler'
+sudo ufw allow in on admin to any port 3306 proto tcp comment 'MariaDB Admin'
+sudo ufw allow 10077/udp comment 'WireGuard'
+sudo ufw allow 10078/udp comment 'WireGuard Admin'
+sudo ufw allow 9987/udp comment 'Teamspeak'
+sudo ufw allow 10022,10080,10443,30033,41144/tcp comment 'Teamspeak'
+sudo ufw logging low
+sudo ufw --force enable
+sudo systemctl enable ufw
+sudo ufw status numbered
+```
+
+**Das Ergebnis von** `sudo ufw status numbered` **muss dann wie folgt aussehen:**
+
+```bash
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     LIMIT IN    Anywhere                   # SSH
+[ 2] 443/tcp                    ALLOW IN    Anywhere                   # HTTPS
+[ 3] 80/tcp                     ALLOW IN    Anywhere                   # HTTP
+[ 4] 30120                      ALLOW IN    Anywhere                   # RedM
+[ 5] 9090/tcp on admin          ALLOW IN    Anywhere                   # cockpit
+[ 6] 3306/tcp on entwickler     ALLOW IN    Anywhere                   # MariaDB Entwickler
+[ 7] 3306/tcp on admin          ALLOW IN    Anywhere                   # MariaDB Admin
+[ 8] 10077/udp                  ALLOW IN    Anywhere                   # WireGuard
+[ 9] 10078/udp                  ALLOW IN    Anywhere                   # WireGuard Admin
+[10] 9987/udp                   ALLOW IN    Anywhere                   # Teamspeak
+[11] 10022,10080,10443,30033,41144/tcp ALLOW IN    Anywhere                   # Teamspeak
+```
