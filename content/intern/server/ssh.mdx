@@ -69,12 +69,12 @@ sudo usermod -aG ssh-users <user>
 `/etc/ssh/sshd_config`
 
 <Callout>
-    [Direkter Download](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/sshd_config)
+    [Direkter Download](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/sshd_config)
 </Callout>
 
 ```bash {8}
 sudo mv /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
-sudo curl -o /etc/ssh/sshd_config https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/sshd_config
+sudo curl -o /etc/ssh/sshd_config https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/sshd_config
 sudo chown root:root /etc/ssh/sshd_config
 sudo chmod 600 /etc/ssh/sshd_config
 sudo systemctl daemon-reload

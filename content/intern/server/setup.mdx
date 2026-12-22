@@ -70,11 +70,11 @@ Wähle den Nutzernamen aus:
 ### update.sh laden
 
 <Callout>
-    [Direkter Download](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/update.sh)
+    [Direkter Download](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/update.sh)
 </Callout>
 
 ```bash
-curl -o update.sh https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/update.sh
+curl -o update.sh https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/update.sh
 sudo chown root:root ./update.sh
 sudo chmod 700 ./update.sh
 sudo chmod +x ./update.sh
@@ -83,11 +83,11 @@ sudo chmod +x ./update.sh
 ### env.sh laden
 
 <Callout>
-    [Direkter Download](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/env.sh)
+    [Direkter Download](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/env.sh)
 </Callout>
 
 ```bash
-curl -o env.sh https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/env.sh
+curl -o env.sh https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/env.sh
 sudo chown root:fivem ./env.sh
 sudo chmod 440 ./env.sh
 sudo chmod +x ./env.sh
@@ -96,16 +96,16 @@ sudo chmod +x ./env.sh
 ### systemd Dienst erstellen
 
 <Callout>
-    [Direkter Download (FiveM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/fivem.service)
-    [Direkter Download (RedM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/redm.service)
-    [Direkter Download (Custom)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/custom.service)
+    [Direkter Download (FiveM)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/fivem.service)
+    [Direkter Download (RedM)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/redm.service)
+    [Direkter Download (Custom)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/custom.service)
 </Callout>
 
 Wähle den passenden Server aus:
 <Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
   <Tabs.Tab>
         ```bash {1}
-        curl -o systemd.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/fivem.service
+        curl -o systemd.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/fivem.service
         sudo mv systemd.service /etc/systemd/system/fivem.service
         sudo chown root:root /etc/systemd/system/fivem.service
         sudo chmod 0644 /etc/systemd/system/fivem.service
@@ -135,7 +135,7 @@ Wähle den passenden Server aus:
   </Tabs.Tab>
   <Tabs.Tab>
         ```bash {1}
-        curl -o systemd.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/redm.service
+        curl -o systemd.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/redm.service
         sudo mv systemd.service /etc/systemd/system/redm.service
         sudo chown root:root /etc/systemd/system/redm.service
         sudo chmod 0644 /etc/systemd/system/redm.service
@@ -169,7 +169,7 @@ Wähle den passenden Server aus:
         </Callout>
 
         ```bash {1} /XXX/
-        curl -o systemd.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/custom.service
+        curl -o systemd.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/custom.service
         
         sudo mv systemd.service /etc/systemd/system/XXX.service    
         sudo chown root:root /etc/systemd/system/XXX.service
@@ -203,16 +203,16 @@ Wähle den passenden Server aus:
 ### Update Dienst anlegen
 
 <Callout>
-    [Direkter Download (FiveM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/update.service)
-    [Direkter Download (RedM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/update.service)
-    [Direkter Download (Custom)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/update.service)
+    [Direkter Download (FiveM)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.service)
+    [Direkter Download (RedM)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/update.service)
+    [Direkter Download (Custom)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/update.service)
 </Callout>
 
 Wähle den passenden Server aus:
 <Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
   <Tabs.Tab>
         ```bash {1}
-        curl -o update.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/update.service
+        curl -o update.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.service
         sudo mv update.service /etc/systemd/system/fivem-update.service
         sudo chown root:root /etc/systemd/system/fivem-update.service
         sudo chmod 0644 /etc/systemd/system/fivem-update.service
@@ -241,7 +241,7 @@ Wähle den passenden Server aus:
   </Tabs.Tab>
   <Tabs.Tab>
         ```bash {1}
-        curl -o update.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/update.service
+        curl -o update.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/update.service
         sudo mv update.service /etc/systemd/system/redm-update.service
         sudo chown root:root /etc/systemd/system/redm-update.service
         sudo chmod 0644 /etc/systemd/system/redm-update.service
@@ -274,7 +274,7 @@ Wähle den passenden Server aus:
         </Callout>
 
         ```bash {1} /XXX/
-        curl -o update.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/update.service
+        curl -o update.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/update.service
 
         sudo mv update.service /etc/systemd/system/XXX-update.service
         sudo chown root:root /etc/systemd/system/XXX-update.service
@@ -307,16 +307,16 @@ Wähle den passenden Server aus:
 ### Empfohlen: Automatische Updates einrichten
 
 <Callout>
-    [Direkter Download (FiveM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/update.timer)
-    [Direkter Download (RedM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/update.timer)
-    [Direkter Download (Custom)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/update.timer)
+    [Direkter Download (FiveM)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.timer)
+    [Direkter Download (RedM)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/update.timer)
+    [Direkter Download (Custom)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/update.timer)
 </Callout>
 
 Wähle den passenden Server aus:
 <Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
   <Tabs.Tab>
         ```bash {1}
-        curl -o update.timer https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/update.timer
+        curl -o update.timer https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.timer
         sudo mv update.timer /etc/systemd/system/fivem-update.timer
         sudo chown root:root /etc/systemd/system/fivem-update.timer
         sudo chmod 0644 /etc/systemd/system/fivem-update.timer
@@ -342,7 +342,7 @@ Wähle den passenden Server aus:
   </Tabs.Tab>
   <Tabs.Tab>
         ```bash {1}
-        curl -o update.timer https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/update.timer
+        curl -o update.timer https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/update.timer
         sudo mv update.timer /etc/systemd/system/redm-update.timer
         sudo chown root:root /etc/systemd/system/redm-update.timer
         sudo chmod 0644 /etc/systemd/system/redm-update.timer
@@ -372,7 +372,7 @@ Wähle den passenden Server aus:
         </Callout>
 
         ```bash {1} /XXX/
-        curl -o update.timer https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/update.timer
+        curl -o update.timer https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/update.timer
 
         sudo mv update.timer /etc/systemd/system/XXX-update.timer
         sudo chown root:root /etc/systemd/system/XXX-update.timer
