@@ -19,7 +19,8 @@ Restart=always
 RestartSec=10s
 TimeoutStopSec=60s
 KillSignal=SIGTERM
-KillMode=control-group
+KillMode=mixed
+SendSIGKILL=yes
 
 UMask=0027
 LimitNOFILE=65536
