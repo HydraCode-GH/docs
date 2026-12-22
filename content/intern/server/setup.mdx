@@ -11,6 +11,15 @@ import { Tabs } from 'nextra/components'
 
 # FiveM / RedM Server Setup
 
+<Callout type="warning">
+    Damit diese Anleitung funktioniert müssen folgende Pakete auf dem Server vorhanden sein:
+
+    - `sudo`
+    - `jq`
+    - `curl`
+    - `mariadb-server`
+</Callout>
+
 <Steps>
 
 ### Benutzer anlegen
@@ -33,8 +42,6 @@ Wähle den Nutzernamen aus:
         sudo install -d -o root -g fivem -m 750 /srv/fivem/server
         sudo install -d -o fivem -g fivem -m 750 /srv/fivem/txData
         sudo install -d -o root -g root -m 700 /srv/fivem/backups
-
-        cd /srv/fivem
         ```
   </Tabs.Tab>
   <Tabs.Tab>
@@ -45,8 +52,6 @@ Wähle den Nutzernamen aus:
         sudo install -d -o root -g redm -m 750 /srv/redm/server
         sudo install -d -o redm -g redm -m 750 /srv/redm/txData
         sudo install -d -o root -g root -m 700 /srv/redm/backups
-
-        cd /srv/redm
         ```
     </Tabs.Tab>
   <Tabs.Tab>
@@ -61,9 +66,67 @@ Wähle den Nutzernamen aus:
     sudo install -d -o root -g XXX -m 750 /srv/XXX/server
     sudo install -d -o XXX -g XXX -m 750 /srv/XXX/txData
     sudo install -d -o root -g root -m 700 /srv/XXX/backups
-
-    cd /srv/XXX
     ```
+    </Tabs.Tab>
+</Tabs>
+
+### Seinen Benutzer in die Server Gruppe aufnehmen
+
+Wähle den Server-Nutzernamen aus:
+<Tabs items={['fivem', 'redm', 'custom']} storageKey="server">
+  <Tabs.Tab>
+        <Callout type="info">
+            Ersetze user mit dem Namen des Nutzers, der Zugriff auf die Dateien haben soll.
+        </Callout>
+        ```bash
+        sudo usermod -aG fivem user
+        ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+        <Callout type="info">
+            Ersetze user mit dem Namen des Nutzers, der Zugriff auf die Dateien haben soll.
+        </Callout>
+        ```bash
+        sudo usermod -aG redm user
+        ```
+    </Tabs.Tab>
+  <Tabs.Tab>
+    <Callout type="info">
+        - Ersetze `XXX` mit dem Namen des Server-Benutzers in Kleinbuchstaben.
+        - Ersetze user mit dem Namen des Nutzers, der Zugriff auf die Dateien haben soll.
+    </Callout>
+
+        ```bash /XXX/
+        sudo usermod -aG XXX user
+        ```
+    </Tabs.Tab>
+</Tabs>
+
+<Callout type="warning">
+    Nach dieser Änderung muss sich der Nutzer einmal ab- und wieder anmelden, damit die Gruppenrechte übernommen werden.
+</Callout>
+
+### in den Server Ordner wechseln
+
+Wähle den Ordner aus:
+<Tabs items={['fivem', 'redm', 'custom']} storageKey="server">
+  <Tabs.Tab>
+        ```bash
+        cd /srv/fivem
+        ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+        ```bash
+        cd /srv/redm
+        ```
+    </Tabs.Tab>
+  <Tabs.Tab>
+    <Callout type="info">
+        - Ersetze `XXX` mit dem Namen des Ordners.
+    </Callout>
+        ```bash /XXX/
+        cd /srv/XXX
+        ```
     </Tabs.Tab>
 </Tabs>
 
@@ -74,7 +137,7 @@ Wähle den Nutzernamen aus:
 </Callout>
 
 ```bash
-curl -o update.sh https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/update.sh
+sudo curl -o update.sh https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/update.sh
 sudo chown root:root ./update.sh
 sudo chmod 700 ./update.sh
 sudo chmod +x ./update.sh
@@ -87,7 +150,7 @@ sudo chmod +x ./update.sh
 </Callout>
 
 ```bash
-curl -o env.sh https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/env.sh
+sudo curl -o env.sh https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/env.sh
 sudo chown root:fivem ./env.sh
 sudo chmod 440 ./env.sh
 sudo chmod +x ./env.sh
@@ -105,13 +168,13 @@ Wähle den passenden Server aus:
 <Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
   <Tabs.Tab>
         ```bash {1}
-        curl -o systemd.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/fivem.service
+        sudo curl -o systemd.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/fivem.service
         sudo mv systemd.service /etc/systemd/system/fivem.service
         sudo chown root:root /etc/systemd/system/fivem.service
         sudo chmod 0644 /etc/systemd/system/fivem.service
         sudo systemd-analyze verify /etc/systemd/system/fivem.service
         sudo systemctl daemon-reload
-        systemctl enable fivem
+        sudo systemctl enable fivem
         ```
 
         <Callout type="warning">
@@ -135,13 +198,13 @@ Wähle den passenden Server aus:
   </Tabs.Tab>
   <Tabs.Tab>
         ```bash {1}
-        curl -o systemd.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/redm.service
+        sudo curl -o systemd.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/redm.service
         sudo mv systemd.service /etc/systemd/system/redm.service
         sudo chown root:root /etc/systemd/system/redm.service
         sudo chmod 0644 /etc/systemd/system/redm.service
         sudo systemd-analyze verify /etc/systemd/system/redm.service
         sudo systemctl daemon-reload
-        systemctl enable redm
+        sudo systemctl enable redm
         ```
 
         <Callout type="warning">
@@ -169,14 +232,14 @@ Wähle den passenden Server aus:
         </Callout>
 
         ```bash {1} /XXX/
-        curl -o systemd.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/custom.service
+        sudo curl -o systemd.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/custom.service
         
         sudo mv systemd.service /etc/systemd/system/XXX.service    
         sudo chown root:root /etc/systemd/system/XXX.service
         sudo chmod 0644 /etc/systemd/system/XXX.service
         sudo systemd-analyze verify /etc/systemd/system/XXX.service
         sudo systemctl daemon-reload
-        systemctl enable XXX
+        sudo systemctl enable XXX
         ```
 
         <Callout type="warning">
@@ -212,7 +275,7 @@ Wähle den passenden Server aus:
 <Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
   <Tabs.Tab>
         ```bash {1}
-        curl -o update.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.service
+        sudo curl -o update.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.service
         sudo mv update.service /etc/systemd/system/fivem-update.service
         sudo chown root:root /etc/systemd/system/fivem-update.service
         sudo chmod 0644 /etc/systemd/system/fivem-update.service
@@ -230,7 +293,6 @@ Wähle den passenden Server aus:
             Folgende Zeilen müssen angepasst werden:
             ```bash /fivem/
             Description=FiveM Artifact Updater
-            WorkingDirectory=/srv/fivem/server
             ExecStartPre=/usr/bin/systemctl stop fivem.service
             ExecStart=/srv/fivem/update.sh latest
             ExecStopPost=/usr/bin/systemctl start fivem.service
@@ -241,7 +303,7 @@ Wähle den passenden Server aus:
   </Tabs.Tab>
   <Tabs.Tab>
         ```bash {1}
-        curl -o update.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/update.service
+        sudo curl -o update.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/update.service
         sudo mv update.service /etc/systemd/system/redm-update.service
         sudo chown root:root /etc/systemd/system/redm-update.service
         sudo chmod 0644 /etc/systemd/system/redm-update.service
@@ -259,7 +321,6 @@ Wähle den passenden Server aus:
             Folgende Zeilen müssen angepasst werden:
             ```bash /redm/
             Description=RedM Artifact Updater
-            WorkingDirectory=/srv/redm/server
             ExecStartPre=/usr/bin/systemctl stop redm.service
             ExecStart=/srv/redm/update.sh latest
             ExecStopPost=/usr/bin/systemctl start redm.service
@@ -274,7 +335,7 @@ Wähle den passenden Server aus:
         </Callout>
 
         ```bash {1} /XXX/
-        curl -o update.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/update.service
+        sudo curl -o update.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/update.service
 
         sudo mv update.service /etc/systemd/system/XXX-update.service
         sudo chown root:root /etc/systemd/system/XXX-update.service
@@ -293,7 +354,6 @@ Wähle den passenden Server aus:
             Folgende Zeilen müssen angepasst werden:
             ```bash /XXX/
             Description=Custom Artifact Updater
-            WorkingDirectory=/srv/XXX/server
             ExecStartPre=/usr/bin/systemctl stop XXX.service
             ExecStart=/srv/XXX/update.sh latest
             ExecStopPost=/usr/bin/systemctl start XXX.service
@@ -316,13 +376,13 @@ Wähle den passenden Server aus:
 <Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
   <Tabs.Tab>
         ```bash {1}
-        curl -o update.timer https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.timer
+        sudo curl -o update.timer https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.timer
         sudo mv update.timer /etc/systemd/system/fivem-update.timer
         sudo chown root:root /etc/systemd/system/fivem-update.timer
         sudo chmod 0644 /etc/systemd/system/fivem-update.timer
         sudo systemd-analyze verify /etc/systemd/system/fivem-update.timer
         sudo systemctl daemon-reload
-        systemctl enable --now fivem-update.timer
+        sudo systemctl enable --now fivem-update.timer
         ```
 
         <Callout type="warning">
@@ -342,13 +402,13 @@ Wähle den passenden Server aus:
   </Tabs.Tab>
   <Tabs.Tab>
         ```bash {1}
-        curl -o update.timer https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/update.timer
+        sudo curl -o update.timer https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/redm/update.timer
         sudo mv update.timer /etc/systemd/system/redm-update.timer
         sudo chown root:root /etc/systemd/system/redm-update.timer
         sudo chmod 0644 /etc/systemd/system/redm-update.timer
         sudo systemd-analyze verify /etc/systemd/system/redm-update.timer
         sudo systemctl daemon-reload
-        systemctl enable --now redm-update.timer
+        sudo systemctl enable --now redm-update.timer
         ```
 
         <Callout type="warning">
@@ -372,14 +432,14 @@ Wähle den passenden Server aus:
         </Callout>
 
         ```bash {1} /XXX/
-        curl -o update.timer https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/update.timer
+        sudo curl -o update.timer https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/update.timer
 
         sudo mv update.timer /etc/systemd/system/XXX-update.timer
         sudo chown root:root /etc/systemd/system/XXX-update.timer
         sudo chmod 0644 /etc/systemd/system/XXX-update.timer
         sudo systemd-analyze verify /etc/systemd/system/XXX-update.timer
         sudo systemctl daemon-reload
-        systemctl enable --now XXX-update.timer
+        sudo systemctl enable --now XXX-update.timer
         ```
 
         <Callout type="warning">
@@ -405,13 +465,13 @@ Wähle den passenden Server aus:
 <Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
   <Tabs.Tab>
     ```bash
-    sudo systemctl start fivem-update.timer
+    sudo ./update.sh latest
     sudo systemctl start fivem.service
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```bash
-    sudo systemctl start redm-update.timer
+    sudo ./update.sh latest
     sudo systemctl start redm.service
     ```
   </Tabs.Tab>
@@ -420,7 +480,7 @@ Wähle den passenden Server aus:
         Ersetze `XXX` mit dem Dateinamen des Update- und Server-Dienstes in Kleinbuchstaben.
     </Callout>
     ```bash
-    sudo systemctl start XXX-update.timer
+    sudo ./update.sh latest
     sudo systemctl start XXX.service
     ```
   </Tabs.Tab>

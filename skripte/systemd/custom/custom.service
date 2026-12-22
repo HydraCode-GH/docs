@@ -13,7 +13,7 @@ User=XXX
 Group=XXX
 WorkingDirectory=/srv/XXX/server
 Environment=TXHOST_DATA_PATH=/srv/XXX/txData
-ExecStart=/bin/bash -c 'source ./env.sh && exec ./run.sh'
+ExecStart=/bin/bash -c 'source /srv/XXX/env.sh && exec /srv/XXX/server/run.sh'
 
 Restart=always
 RestartSec=10s

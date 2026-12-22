@@ -13,7 +13,7 @@ User=fivem
 Group=fivem
 WorkingDirectory=/srv/fivem/server
 Environment=TXHOST_DATA_PATH=/srv/fivem/txData
-ExecStart=/bin/bash -c 'source ./env.sh && exec ./run.sh'
+ExecStart=/bin/bash -c 'source /srv/fivem/env.sh && exec /srv/fivem/server/run.sh'
 
 Restart=always
 RestartSec=10s

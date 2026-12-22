@@ -5,7 +5,7 @@ set -eu
 umask 0027
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-cd "$SCRIPT_DIR"
+cd "$SCRIPT_DIR/server"
 
 API_URL="https://changelogs-live.fivem.net/api/changelog/versions/linux/server"
 ARCHIVE="artifacts.tar.xz"

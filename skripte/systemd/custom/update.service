@@ -7,7 +7,6 @@ Wants=network-online.target
 Type=oneshot
 User=root
 Group=root
-WorkingDirectory=/srv/XXX/server
 
 ExecStartPre=/usr/bin/systemctl stop XXX.service
 ExecStart=/srv/XXX/update.sh latest
