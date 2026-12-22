@@ -1,0 +1,431 @@
+---
+title: Server Setup
+sidebarTitle: Server Setup
+---
+
+import { Callout } from 'nextra/components'
+import { Steps } from 'nextra/components'
+import { Tabs } from 'nextra/components'
+
+----
+
+# FiveM / RedM Server Setup
+
+<Steps>
+
+### Benutzer anlegen
+
+<Callout type="warning">
+    Diese Befehle erstellen einen neuen Benutzer, unter dem der letzendliche Server laufen wird.
+
+    Dieser hat sehr eingeschränkte Rechte und kann nur auf seinen eigenen Ordner zugreifen.
+
+    **Man kann sich mit diesem Benutzer nicht anmelden.**
+</Callout>
+
+Wähle den Nutzernamen aus:
+<Tabs items={['fivem', 'redm', 'custom']} storageKey="server">
+  <Tabs.Tab>
+        ```bash
+        sudo useradd --system --user-group --home-dir /srv/fivem --no-create-home --shell /usr/sbin/nologin fivem
+
+        sudo install -d -o root -g fivem -m 750 /srv/fivem
+        sudo install -d -o root -g fivem -m 750 /srv/fivem/server
+        sudo install -d -o fivem -g fivem -m 750 /srv/fivem/txData
+        sudo install -d -o root -g root -m 700 /srv/fivem/backups
+
+        cd /srv/fivem
+        ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+        ```bash
+        sudo useradd --system --user-group --home-dir /srv/redm --no-create-home --shell /usr/sbin/nologin redm
+
+        sudo install -d -o root -g redm -m 750 /srv/redm
+        sudo install -d -o root -g redm -m 750 /srv/redm/server
+        sudo install -d -o redm -g redm -m 750 /srv/redm/txData
+        sudo install -d -o root -g root -m 700 /srv/redm/backups
+
+        cd /srv/redm
+        ```
+    </Tabs.Tab>
+  <Tabs.Tab>
+    <Callout type="info">
+        Ersetze `XXX` mit dem gewünschten Namen des Nutzers in Kleinbuchstaben. Der Name darf keine Leerzeichen enthalten.
+    </Callout>
+
+    ```bash /XXX/
+    sudo useradd --system --user-group --home-dir /srv/XXX --no-create-home --shell /usr/sbin/nologin XXX
+
+    sudo install -d -o root -g XXX -m 750 /srv/XXX
+    sudo install -d -o root -g XXX -m 750 /srv/XXX/server
+    sudo install -d -o XXX -g XXX -m 750 /srv/XXX/txData
+    sudo install -d -o root -g root -m 700 /srv/XXX/backups
+
+    cd /srv/XXX
+    ```
+    </Tabs.Tab>
+</Tabs>
+
+### update.sh laden
+
+<Callout>
+    [Direkter Download](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/update.sh)
+</Callout>
+
+```bash
+curl -o update.sh https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/update.sh
+sudo chown root:root ./update.sh
+sudo chmod 700 ./update.sh
+sudo chmod +x ./update.sh
+```
+
+### env.sh laden
+
+<Callout>
+    [Direkter Download](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/env.sh)
+</Callout>
+
+```bash
+curl -o env.sh https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/env.sh
+sudo chown root:fivem ./env.sh
+sudo chmod 440 ./env.sh
+sudo chmod +x ./env.sh
+```
+
+### systemd Dienst erstellen
+
+<Callout>
+    [Direkter Download (FiveM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/fivem.service)
+    [Direkter Download (RedM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/redm.service)
+    [Direkter Download (Custom)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/custom.service)
+</Callout>
+
+Wähle den passenden Server aus:
+<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
+  <Tabs.Tab>
+        ```bash {1}
+        curl -o systemd.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/fivem.service
+        sudo mv systemd.service /etc/systemd/system/fivem.service
+        sudo chown root:root /etc/systemd/system/fivem.service
+        sudo chmod 0644 /etc/systemd/system/fivem.service
+        sudo systemd-analyze verify /etc/systemd/system/fivem.service
+        sudo systemctl daemon-reload
+        systemctl enable fivem
+        ```
+
+        <Callout type="warning">
+            Sollte der Nutzer nicht `fivem` heißen, oder dessen Ordner nicht `/srv/fivem` sein, muss der Service angepasst werden.
+
+            Dafür nach dem `curl`-Befehl die Datei bearbeiten:
+            ```bash
+            sudo nano systemd.service
+            ```
+            Folgende Zeilen müssen angepasst werden:
+            ```bash /fivem/
+            Description=FiveM Server
+            User=fivem
+            Group=fivem
+            WorkingDirectory=/srv/fivem/server
+            Environment=TXHOST_DATA_PATH=/srv/fivem/txData
+            SyslogIdentifier=fivem
+            ReadWritePaths=/srv/fivem/txData
+            ```
+        </Callout>
+  </Tabs.Tab>
+  <Tabs.Tab>
+        ```bash {1}
+        curl -o systemd.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/redm.service
+        sudo mv systemd.service /etc/systemd/system/redm.service
+        sudo chown root:root /etc/systemd/system/redm.service
+        sudo chmod 0644 /etc/systemd/system/redm.service
+        sudo systemd-analyze verify /etc/systemd/system/redm.service
+        sudo systemctl daemon-reload
+        systemctl enable redm
+        ```
+
+        <Callout type="warning">
+            Sollte der Nutzer nicht `redm` heißen, oder dessen Ordner nicht `/srv/redm` sein, muss der Service angepasst werden.
+
+            Dafür nach dem `curl`-Befehl die Datei bearbeiten:
+            ```bash
+            sudo nano systemd.service
+            ```
+            Folgende Zeilen müssen angepasst werden:
+            ```bash /redm/
+            Description=RedM Server
+            User=redm
+            Group=redm
+            WorkingDirectory=/srv/redm/server
+            Environment=TXHOST_DATA_PATH=/srv/redm/txData
+            SyslogIdentifier=redm
+            ReadWritePaths=/srv/redm/txData
+            ```
+        </Callout>
+    </Tabs.Tab>
+  <Tabs.Tab>
+        <Callout type="info">
+            Ersetze `XXX` mit dem gewünschten Namen des Dienstes in Kleinbuchstaben. Der Name darf keine Leerzeichen enthalten.
+        </Callout>
+
+        ```bash {1} /XXX/
+        curl -o systemd.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/custom.service
+        
+        sudo mv systemd.service /etc/systemd/system/XXX.service    
+        sudo chown root:root /etc/systemd/system/XXX.service
+        sudo chmod 0644 /etc/systemd/system/XXX.service
+        sudo systemd-analyze verify /etc/systemd/system/XXX.service
+        sudo systemctl daemon-reload
+        systemctl enable XXX
+        ```
+
+        <Callout type="warning">
+            Der Benutzer und dessen Ordner müssen angepasst werden, sowie der Name des Services.
+
+            Dafür nach dem `curl`-Befehl die Datei bearbeiten, und `XXX` durch den gewünschten Namen ersetzen:
+            ```bash
+            sudo nano systemd.service
+            ```
+            Folgende Zeilen müssen angepasst werden:
+            ```bash /XXX/
+            Description=Custom Server
+            User=XXX
+            Group=XXX
+            WorkingDirectory=/srv/XXX/server
+            Environment=TXHOST_DATA_PATH=/srv/XXX/txData
+            SyslogIdentifier=XXX
+            ReadWritePaths=/srv/XXX/txData
+            ```
+        </Callout>
+    </Tabs.Tab>
+</Tabs>
+
+### Update Dienst anlegen
+
+<Callout>
+    [Direkter Download (FiveM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/update.service)
+    [Direkter Download (RedM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/update.service)
+    [Direkter Download (Custom)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/update.service)
+</Callout>
+
+Wähle den passenden Server aus:
+<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
+  <Tabs.Tab>
+        ```bash {1}
+        curl -o update.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/update.service
+        sudo mv update.service /etc/systemd/system/fivem-update.service
+        sudo chown root:root /etc/systemd/system/fivem-update.service
+        sudo chmod 0644 /etc/systemd/system/fivem-update.service
+        sudo systemd-analyze verify /etc/systemd/system/fivem-update.service
+        sudo systemctl daemon-reload
+        ```
+
+        <Callout type="warning">
+            Sollte der Nutzer des FiveM Servers nicht den Ordner `/srv/fivem` nutzen, oder der Service nicht den Dateiname `fivem.service` tragen, muss der Service angepasst werden.
+
+            Dafür nach dem `curl`-Befehl die Datei bearbeiten:
+            ```bash
+            sudo nano update.service
+            ```
+            Folgende Zeilen müssen angepasst werden:
+            ```bash /fivem/
+            Description=FiveM Artifact Updater
+            WorkingDirectory=/srv/fivem/server
+            ExecStartPre=/usr/bin/systemctl stop fivem.service
+            ExecStart=/srv/fivem/update.sh latest
+            ExecStopPost=/usr/bin/systemctl start fivem.service
+            ReadWritePaths=/srv/fivem/server
+            SyslogIdentifier=fivem-update
+            ```
+        </Callout>
+  </Tabs.Tab>
+  <Tabs.Tab>
+        ```bash {1}
+        curl -o update.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/update.service
+        sudo mv update.service /etc/systemd/system/redm-update.service
+        sudo chown root:root /etc/systemd/system/redm-update.service
+        sudo chmod 0644 /etc/systemd/system/redm-update.service
+        sudo systemd-analyze verify /etc/systemd/system/redm-update.service
+        sudo systemctl daemon-reload
+        ```
+
+        <Callout type="warning">
+            Sollte der Nutzer des RedM Servers nicht den Ordner `/srv/redm` nutzen, oder der Service nicht den Dateiname `redm.service` tragen, muss der Service angepasst werden.
+
+            Dafür nach dem `curl`-Befehl die Datei bearbeiten:
+            ```bash
+            sudo nano update.service
+            ```
+            Folgende Zeilen müssen angepasst werden:
+            ```bash /redm/
+            Description=RedM Artifact Updater
+            WorkingDirectory=/srv/redm/server
+            ExecStartPre=/usr/bin/systemctl stop redm.service
+            ExecStart=/srv/redm/update.sh latest
+            ExecStopPost=/usr/bin/systemctl start redm.service
+            ReadWritePaths=/srv/redm/server
+            SyslogIdentifier=redm-update
+            ```
+        </Callout>
+    </Tabs.Tab>
+  <Tabs.Tab>
+        <Callout type="info">
+            Ersetze `XXX` mit dem gewünschten Namen des Dienstes in Kleinbuchstaben. Der Name darf keine Leerzeichen enthalten.
+        </Callout>
+
+        ```bash {1} /XXX/
+        curl -o update.service https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/update.service
+
+        sudo mv update.service /etc/systemd/system/XXX-update.service
+        sudo chown root:root /etc/systemd/system/XXX-update.service
+        sudo chmod 0644 /etc/systemd/system/XXX-update.service
+        sudo systemd-analyze verify /etc/systemd/system/XXX-update.service
+        sudo systemctl daemon-reload
+        ```
+
+        <Callout type="warning">
+            Der Benutzer und dessen Ordner müssen angepasst werden, sowie der Name des Services.
+
+            Dafür nach dem `curl`-Befehl die Datei bearbeiten:
+            ```bash
+            sudo nano update.service
+            ```
+            Folgende Zeilen müssen angepasst werden:
+            ```bash /XXX/
+            Description=Custom Artifact Updater
+            WorkingDirectory=/srv/XXX/server
+            ExecStartPre=/usr/bin/systemctl stop XXX.service
+            ExecStart=/srv/XXX/update.sh latest
+            ExecStopPost=/usr/bin/systemctl start XXX.service
+            ReadWritePaths=/srv/XXX/server
+            SyslogIdentifier=XXX-update
+            ```
+        </Callout>
+    </Tabs.Tab>
+</Tabs>
+
+### Empfohlen: Automatische Updates einrichten
+
+<Callout>
+    [Direkter Download (FiveM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/update.timer)
+    [Direkter Download (RedM)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/update.timer)
+    [Direkter Download (Custom)](https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/update.timer)
+</Callout>
+
+Wähle den passenden Server aus:
+<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
+  <Tabs.Tab>
+        ```bash {1}
+        curl -o update.timer https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/fivem/update.timer
+        sudo mv update.timer /etc/systemd/system/fivem-update.timer
+        sudo chown root:root /etc/systemd/system/fivem-update.timer
+        sudo chmod 0644 /etc/systemd/system/fivem-update.timer
+        sudo systemd-analyze verify /etc/systemd/system/fivem-update.timer
+        sudo systemctl daemon-reload
+        systemctl enable --now fivem-update.timer
+        ```
+
+        <Callout type="warning">
+            Sollte der Update Dienst nicht den Dateinamen `fivem-update.service` tragen, oder die Häufigkeit der Updates nicht jede Woche betragen, muss der Timer angepasst werden.
+
+            Dafür nach dem `curl`-Befehl die Datei bearbeiten:
+            ```bash
+            sudo nano update.timer
+            ```
+            Folgende Zeilen müssen angepasst werden:
+            ```bash
+            Description=Weekly FiveM Artifact Updater
+            OnCalendar=Mon *-*-* 00:00:00
+            Unit=fivem-update.service
+            ```
+        </Callout>
+  </Tabs.Tab>
+  <Tabs.Tab>
+        ```bash {1}
+        curl -o update.timer https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/redm/update.timer
+        sudo mv update.timer /etc/systemd/system/redm-update.timer
+        sudo chown root:root /etc/systemd/system/redm-update.timer
+        sudo chmod 0644 /etc/systemd/system/redm-update.timer
+        sudo systemd-analyze verify /etc/systemd/system/redm-update.timer
+        sudo systemctl daemon-reload
+        systemctl enable --now redm-update.timer
+        ```
+
+        <Callout type="warning">
+            Sollte der Update Dienst nicht den Dateinamen `redm-update.service` tragen, oder die Häufigkeit der Updates nicht jede Woche betragen, muss der Timer angepasst werden.
+
+            Dafür nach dem `curl`-Befehl die Datei bearbeiten:
+            ```bash
+            sudo nano update.timer
+            ```
+            Folgende Zeilen müssen angepasst werden:
+            ```bash
+            Description=Weekly RedM Artifact Updater
+            OnCalendar=Mon *-*-* 00:00:00
+            Unit=redm-update.service
+            ```
+        </Callout>
+    </Tabs.Tab>
+  <Tabs.Tab>
+        <Callout type="info">
+            Ersetze `XXX` mit dem gewünschten Namen des Timers in Kleinbuchstaben. Der Name darf keine Leerzeichen enthalten.
+        </Callout>
+
+        ```bash {1} /XXX/
+        curl -o update.timer https://raw.githubusercontent.com/Hydracode-GH/docs/main/skripte/systemd/custom/update.timer
+
+        sudo mv update.timer /etc/systemd/system/XXX-update.timer
+        sudo chown root:root /etc/systemd/system/XXX-update.timer
+        sudo chmod 0644 /etc/systemd/system/XXX-update.timer
+        sudo systemd-analyze verify /etc/systemd/system/XXX-update.timer
+        sudo systemctl daemon-reload
+        systemctl enable --now XXX-update.timer
+        ```
+
+        <Callout type="warning">
+            Der Dateiname des Server Update Dienstes und der Name des Services müssen angepasst werden.
+
+            Dafür nach dem `curl`-Befehl die Datei bearbeiten:
+            ```bash
+            sudo nano update.timer
+            ```
+            Folgende Zeilen müssen angepasst werden:
+            ```bash
+            Description=Weekly Custom Artifact Updater
+            OnCalendar=Mon *-*-* 00:00:00
+            Unit=XXX-update.service
+            ```
+        </Callout>
+    </Tabs.Tab>
+</Tabs>
+
+### Update und Server starten
+
+Wähle den passenden Server aus:
+<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
+  <Tabs.Tab>
+    ```bash
+    sudo systemctl start fivem-update.timer
+    sudo systemctl start fivem.service
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    sudo systemctl start redm-update.timer
+    sudo systemctl start redm.service
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    <Callout type="info">
+        Ersetze `XXX` mit dem Dateinamen des Update- und Server-Dienstes in Kleinbuchstaben.
+    </Callout>
+    ```bash
+    sudo systemctl start XXX-update.timer
+    sudo systemctl start XXX.service
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+Damit wird der Server gestartet und ist über die definierte URL erreichbar.
+
+</Steps>

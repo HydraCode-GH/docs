@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly FiveM Artifact Update
+
+[Timer]
+OnCalendar=Mon *-*-* 00:00:00
+Persistent=yes
+AccuracySec=1min
+Unit=fivem-update.service
+
+[Install]
+WantedBy=timers.target

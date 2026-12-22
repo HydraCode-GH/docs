@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly RedM Artifact Update
+
+[Timer]
+OnCalendar=Mon *-*-* 00:00:00
+Persistent=yes
+AccuracySec=1min
+Unit=redm-update.service
+
+[Install]
+WantedBy=timers.target

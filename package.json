@@ -3,6 +3,7 @@
     "dev": "next --turbopack",
     "build": "next build",
     "start": "next start",
+    "run": "next build && pagefind --site .next/server/app --output-path build/_pagefind && next start",
     "postbuild": "pagefind --site .next/server/app --output-path build/_pagefind"
   },
   "dependencies": {
