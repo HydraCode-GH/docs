@@ -1,5 +1,5 @@
 export TXHOST_TXA_URL=https://tx.hydracode.dev
-export TXHOST_TXA_PORT=40120 
+export TXHOST_TXA_PORT=40120
 
 # must-have
 export TXHOST_QUIET_MODE=true # Kein Output in der Konsole

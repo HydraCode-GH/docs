@@ -1,0 +1,40 @@
+---
+title: Datenbank Setup
+---
+
+import { Callout, Steps, Tabs } from 'nextra/components'
+
+----
+
+# MariaDB / MySQL Datenbank für FiveM / RedM einrichten
+
+<Steps>
+### Pakete installieren
+
+Wähle dein Betriebssystem aus:
+<Tabs items={['Debian / Ubuntu', 'Fedora']} storageKey="OS" defaultValue="0">
+  <Tabs.Tab>
+        ```bash
+        sudo apt update
+        sudo apt install mariadb-server mariadb-client -y
+        sudo systemctl enable --now mariadb
+        ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+        ```bash
+        sudo dnf update
+        sudo dnf install mariadb-server mariadb -y
+        sudo systemctl enable --now mariadb
+        ```
+
+        Wenn SELinux installiert ist, muss zusätzlich noch folgender Befehl ausgeführt werden:
+
+        ```bash
+        sudo dnf install mysql-selinux -y
+        ```
+  </Tabs.Tab>
+</Tabs>
+
+
+
+</Steps>

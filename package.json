@@ -1,4 +1,9 @@
 {
+  "name": "docs",
+  "version": "1.0.0",
+  "homepage": "https://github.com/HydraCode-GH/docs",
+  "repository": "HydraCode-GH/docs",
+  "license": "CC BY-NC-SA 4.0",
   "scripts": {
     "dev": "next --turbopack",
     "build": "next build",
@@ -14,6 +19,9 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "pagefind": "^1.6.0"
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "pagefind": "^1.6.0",
+    "typescript": "5.9.3"
   }
 }

@@ -131,10 +131,10 @@ printf '\nExtracting archive...\n'
 
 tar --no-same-owner --no-same-permissions -xJf "$ARCHIVE"
 
-chown -hR root:fivem alpine
+chown -hR root:starling alpine
 chmod -R u=rwX,g=rX,o= alpine
 
-chown root:fivem run.sh
+chown root:starling run.sh
 chmod 750 run.sh
 
 rm -f "$ARCHIVE"

@@ -3,9 +3,14 @@ title: Server Setup
 sidebarTitle: Server Setup
 ---
 
-import { Callout } from 'nextra/components'
-import { Steps } from 'nextra/components'
-import { Tabs } from 'nextra/components'
+import { Callout, Steps, Tabs } from 'nextra/components'
+import { DynamicForm, Field, Command } from '@/app/components/forms'
+
+<DynamicForm defaults={{
+  username: 'fivem',
+  user: 'dev1 dev2 dev3',
+  systemd: 'fivem'
+}}>
 
 ----
 
@@ -21,8 +26,7 @@ import { Tabs } from 'nextra/components'
 </Callout>
 
 <Steps>
-
-### Benutzer anlegen
+## Benutzer anlegen
 
 <Callout type="warning">
     Diese Befehle erstellen einen neuen Benutzer, unter dem der letzendliche Server laufen wird.
@@ -33,6 +37,7 @@ import { Tabs } from 'nextra/components'
 </Callout>
 
 Wähle den Nutzernamen aus:
+<Command>
 <Tabs items={['fivem', 'redm', 'custom']} storageKey="server">
   <Tabs.Tab>
         ```bash
@@ -55,49 +60,39 @@ Wähle den Nutzernamen aus:
         ```
     </Tabs.Tab>
   <Tabs.Tab>
-    <Callout type="info">
-        Ersetze `XXX` mit dem gewünschten Namen des Nutzers in Kleinbuchstaben. Der Name darf keine Leerzeichen enthalten.
-    </Callout>
+    <Field name="username" label="Server Benutzername" placeholder="fivem" />
 
-    ```bash /XXX/
-    sudo useradd --system --user-group --home-dir /srv/XXX --no-create-home --shell /usr/sbin/nologin XXX
+    ```bash copy
+    sudo useradd --system --user-group --home-dir /srv/PLACEHOLDER_USERNAME --no-create-home --shell /usr/sbin/nologin PLACEHOLDER_USERNAME
 
-    sudo install -d -o root -g XXX -m 750 /srv/XXX
-    sudo install -d -o root -g XXX -m 750 /srv/XXX/server
-    sudo install -d -o XXX -g XXX -m 750 /srv/XXX/txData
-    sudo install -d -o root -g root -m 700 /srv/XXX/backups
+    sudo install -d -o root -g PLACEHOLDER_USERNAME -m 750 /srv/PLACEHOLDER_USERNAME
+    sudo install -d -o root -g PLACEHOLDER_USERNAME -m 750 /srv/PLACEHOLDER_USERNAME/server
+    sudo install -d -o PLACEHOLDER_USERNAME -g PLACEHOLDER_USERNAME -m 750 /srv/PLACEHOLDER_USERNAME/txData
+    sudo install -d -o root -g root -m 700 /srv/PLACEHOLDER_USERNAME/backups
     ```
     </Tabs.Tab>
 </Tabs>
 
-### Seinen Benutzer in die Server Gruppe aufnehmen
+## Seinen Benutzer in die Server Gruppe aufnehmen
 
-Wähle den Server-Nutzernamen aus:
+Gib den Namen der Entwickler ein, die Zugriff auf den Server haben sollen:
+
+<Field name="user" label="User Benutzernamen" placeholder="dev1 dev2 dev3" />
+
 <Tabs items={['fivem', 'redm', 'custom']} storageKey="server">
   <Tabs.Tab>
-        <Callout type="info">
-            Ersetze user mit dem Namen des Nutzers, der Zugriff auf die Dateien haben soll.
-        </Callout>
         ```bash
-        sudo usermod -aG fivem user
+        sudo usermod -g fivem PLACEHOLDER_USER
         ```
   </Tabs.Tab>
   <Tabs.Tab>
-        <Callout type="info">
-            Ersetze user mit dem Namen des Nutzers, der Zugriff auf die Dateien haben soll.
-        </Callout>
         ```bash
-        sudo usermod -aG redm user
+        sudo usermod -g redm PLACEHOLDER_USER
         ```
     </Tabs.Tab>
   <Tabs.Tab>
-    <Callout type="info">
-        - Ersetze `XXX` mit dem Namen des Server-Benutzers in Kleinbuchstaben.
-        - Ersetze user mit dem Namen des Nutzers, der Zugriff auf die Dateien haben soll.
-    </Callout>
-
-        ```bash /XXX/
-        sudo usermod -aG XXX user
+        ```bash
+        sudo usermod -g PLACEHOLDER_USERNAME PLACEHOLDER_USER
         ```
     </Tabs.Tab>
 </Tabs>
@@ -106,7 +101,7 @@ Wähle den Server-Nutzernamen aus:
     Nach dieser Änderung muss sich der Nutzer einmal ab- und wieder anmelden, damit die Gruppenrechte übernommen werden.
 </Callout>
 
-### in den Server Ordner wechseln
+## in den Server Ordner wechseln
 
 Wähle den Ordner aus:
 <Tabs items={['fivem', 'redm', 'custom']} storageKey="server">
@@ -121,16 +116,13 @@ Wähle den Ordner aus:
         ```
     </Tabs.Tab>
   <Tabs.Tab>
-    <Callout type="info">
-        - Ersetze `XXX` mit dem Namen des Ordners.
-    </Callout>
-        ```bash /XXX/
-        cd /srv/XXX
+        ```bash
+        cd /srv/PLACEHOLDER_USERNAME
         ```
     </Tabs.Tab>
 </Tabs>
 
-### update.sh laden
+## update.sh laden
 
 <Callout>
     [Direkter Download](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/update.sh)
@@ -143,7 +135,7 @@ sudo chmod 700 ./update.sh
 sudo chmod +x ./update.sh
 ```
 
-### env.sh laden
+## env.sh laden
 
 <Callout>
     [Direkter Download](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/env.sh)
@@ -151,12 +143,12 @@ sudo chmod +x ./update.sh
 
 ```bash
 sudo curl -o env.sh https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/env.sh
-sudo chown root:fivem ./env.sh
-sudo chmod 440 ./env.sh
+sudo chown root:root ./env.sh
+sudo chmod 644 ./env.sh
 sudo chmod +x ./env.sh
 ```
 
-### systemd Dienst erstellen
+## systemd Dienst erstellen
 
 <Callout>
     [Direkter Download (FiveM)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/fivem.service)
@@ -165,7 +157,7 @@ sudo chmod +x ./env.sh
 </Callout>
 
 Wähle den passenden Server aus:
-<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
+<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="servertype">
   <Tabs.Tab>
         ```bash {1}
         sudo curl -o systemd.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/fivem.service
@@ -227,19 +219,17 @@ Wähle den passenden Server aus:
         </Callout>
     </Tabs.Tab>
   <Tabs.Tab>
-        <Callout type="info">
-            Ersetze `XXX` mit dem gewünschten Namen des Dienstes in Kleinbuchstaben. Der Name darf keine Leerzeichen enthalten.
-        </Callout>
-
-        ```bash {1} /XXX/
+        <Field name="systemd" label="Dienstname in Kleinbuchstaben" placeholder="fivem" />
+        
+        ```bash {1}
         sudo curl -o systemd.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/custom.service
         
-        sudo mv systemd.service /etc/systemd/system/XXX.service    
-        sudo chown root:root /etc/systemd/system/XXX.service
-        sudo chmod 0644 /etc/systemd/system/XXX.service
-        sudo systemd-analyze verify /etc/systemd/system/XXX.service
+        sudo mv systemd.service /etc/systemd/system/PLACEHOLDER_SYSTEMD.service    
+        sudo chown root:root /etc/systemd/system/PLACEHOLDER_SYSTEMD.service
+        sudo chmod 0644 /etc/systemd/system/PLACEHOLDER_SYSTEMD.service
+        sudo systemd-analyze verify /etc/systemd/system/PLACEHOLDER_SYSTEMD.service
         sudo systemctl daemon-reload
-        sudo systemctl enable XXX
+        sudo systemctl enable PLACEHOLDER_SYSTEMD
         ```
 
         <Callout type="warning">
@@ -263,7 +253,7 @@ Wähle den passenden Server aus:
     </Tabs.Tab>
 </Tabs>
 
-### Update Dienst anlegen
+## Update Dienst anlegen
 
 <Callout>
     [Direkter Download (FiveM)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.service)
@@ -272,7 +262,7 @@ Wähle den passenden Server aus:
 </Callout>
 
 Wähle den passenden Server aus:
-<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
+<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="servertype">
   <Tabs.Tab>
         ```bash {1}
         sudo curl -o update.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.service
@@ -330,17 +320,13 @@ Wähle den passenden Server aus:
         </Callout>
     </Tabs.Tab>
   <Tabs.Tab>
-        <Callout type="info">
-            Ersetze `XXX` mit dem gewünschten Namen des Dienstes in Kleinbuchstaben. Der Name darf keine Leerzeichen enthalten.
-        </Callout>
-
-        ```bash {1} /XXX/
+        ```bash {1}
         sudo curl -o update.service https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/update.service
 
-        sudo mv update.service /etc/systemd/system/XXX-update.service
-        sudo chown root:root /etc/systemd/system/XXX-update.service
-        sudo chmod 0644 /etc/systemd/system/XXX-update.service
-        sudo systemd-analyze verify /etc/systemd/system/XXX-update.service
+        sudo mv update.service /etc/systemd/system/PLACEHOLDER_SYSTEMD-update.service
+        sudo chown root:root /etc/systemd/system/PLACEHOLDER_SYSTEMD-update.service
+        sudo chmod 0644 /etc/systemd/system/PLACEHOLDER_SYSTEMD-update.service
+        sudo systemd-analyze verify /etc/systemd/system/PLACEHOLDER_SYSTEMD-update.service
         sudo systemctl daemon-reload
         ```
 
@@ -364,7 +350,7 @@ Wähle den passenden Server aus:
     </Tabs.Tab>
 </Tabs>
 
-### Empfohlen: Automatische Updates einrichten
+## Empfohlen: Automatische Updates einrichten
 
 <Callout>
     [Direkter Download (FiveM)](https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.timer)
@@ -373,7 +359,7 @@ Wähle den passenden Server aus:
 </Callout>
 
 Wähle den passenden Server aus:
-<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
+<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="servertype">
   <Tabs.Tab>
         ```bash {1}
         sudo curl -o update.timer https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/fivem/update.timer
@@ -427,19 +413,15 @@ Wähle den passenden Server aus:
         </Callout>
     </Tabs.Tab>
   <Tabs.Tab>
-        <Callout type="info">
-            Ersetze `XXX` mit dem gewünschten Namen des Timers in Kleinbuchstaben. Der Name darf keine Leerzeichen enthalten.
-        </Callout>
-
-        ```bash {1} /XXX/
+        ```bash {1}
         sudo curl -o update.timer https://raw.githubusercontent.com/HydraCode-GH/docs/refs/heads/master/skripte/systemd/custom/update.timer
 
-        sudo mv update.timer /etc/systemd/system/XXX-update.timer
-        sudo chown root:root /etc/systemd/system/XXX-update.timer
-        sudo chmod 0644 /etc/systemd/system/XXX-update.timer
-        sudo systemd-analyze verify /etc/systemd/system/XXX-update.timer
+        sudo mv update.timer /etc/systemd/system/PLACEHOLDER_SYSTEMD-update.timer
+        sudo chown root:root /etc/systemd/system/PLACEHOLDER_SYSTEMD-update.timer
+        sudo chmod 0644 /etc/systemd/system/PLACEHOLDER_SYSTEMD-update.timer
+        sudo systemd-analyze verify /etc/systemd/system/PLACEHOLDER_SYSTEMD-update.timer
         sudo systemctl daemon-reload
-        sudo systemctl enable --now XXX-update.timer
+        sudo systemctl enable --now PLACEHOLDER_SYSTEMD-update.timer
         ```
 
         <Callout type="warning">
@@ -459,10 +441,10 @@ Wähle den passenden Server aus:
     </Tabs.Tab>
 </Tabs>
 
-### Update und Server starten
+## Update und Server starten
 
 Wähle den passenden Server aus:
-<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="server">
+<Tabs items={['FiveM', 'RedM', 'Custom']} defaultIndex="0" storageKey="servertype">
   <Tabs.Tab>
     ```bash
     sudo ./update.sh latest
@@ -476,16 +458,12 @@ Wähle den passenden Server aus:
     ```
   </Tabs.Tab>
   <Tabs.Tab>
-    <Callout type="info">
-        Ersetze `XXX` mit dem Dateinamen des Update- und Server-Dienstes in Kleinbuchstaben.
-    </Callout>
     ```bash
     sudo ./update.sh latest
-    sudo systemctl start XXX.service
+    sudo systemctl start PLACEHOLDER_SYSTEMD.service
     ```
   </Tabs.Tab>
 </Tabs>
-
-Damit wird der Server gestartet und ist über die definierte URL erreichbar.
-
+</Command>
 </Steps>
+</DynamicForm>

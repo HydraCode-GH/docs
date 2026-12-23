@@ -41,7 +41,7 @@ StrictModes yes
 MaxAuthTries 3
 MaxSessions 3
 LoginGraceTime 30
-AllowGroups ssh-users
+AllowGroups ssh sftp
 
 # ------------------------------------------------------------------------------
 # 5. Cryptography Hardening (Ciphers, KEX, MACs & HostKeyAlgorithms)
